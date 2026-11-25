@@ -38,6 +38,9 @@ main:
   - title: "Research Projects"
     url: /portfolio/
     
+  - title: "Phonon Lab"
+    url: /phonon-lab/
+
   - title: "CV"
     url: /cv/
     

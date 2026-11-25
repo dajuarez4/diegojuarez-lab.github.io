@@ -1,3 +1,40 @@
+# Diego Juarez · Computational Physics
+
+Research website and interactive models from my work in lattice dynamics,
+atomistic simulation, and scientific computing at The University of Texas at El Paso.
+
+[Visit my website](https://dajuarez4.github.io/diegojuarez-lab.github.io/) ·
+[Research projects](https://dajuarez4.github.io/diegojuarez-lab.github.io/portfolio/)
+
+## NiTi Phonon Lab
+
+Change atomic masses and spring constants, introduce vacancies or antisites,
+and explore how a connected B2 lattice moves. The interactive model includes
+M₅′ and X₅′ reference motions, five neighbor shells, mode mixing, and trajectory exports.
+
+[![Open Phonon Lab](images/open-phonon-lab.svg)](https://dajuarez4.github.io/diegojuarez-lab.github.io/phonon-lab/)
+
+[![Preview of the spring model](images/phonon-lab-preview.webp)](https://dajuarez4.github.io/diegojuarez-lab.github.io/phonon-lab/)
+
+Default springs are illustrative rather than fitted NiTi force constants.
+The motion is computed from the chosen harmonic model; it is not a prediction
+of a martensitic transformation temperature.
+
+[Model source and documentation](phonon-lab/) ·
+[Download the offline HTML](phonon-lab/downloads/NiTi_BvK_playground.html)
+
+Run the physics checks with:
+
+```sh
+node phonon-lab/tests.js
+```
+
+The site uses Jekyll and the Academic Pages theme. The original development
+instructions and attribution are retained below.
+
+<details>
+<summary>Academic Pages setup and development notes</summary>
+
 # Academic Pages
 **Academic Pages is a GitHub Pages template for personal and professional portfolio-oriented websites.** 
 
@@ -94,3 +131,6 @@ Unfortunately, one logistical issue with a template theme like Academic Pages th
 [![GitHub stars](https://img.shields.io/github/stars/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io)
 [![GitHub forks](https://img.shields.io/github/forks/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io/fork)
 </div>
+
+
+</details>

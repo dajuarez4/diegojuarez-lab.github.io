@@ -1,0 +1,71 @@
+{
+  "method": "Independent SciPy symmetric diagonalization and harmonic time evolution",
+  "scope": "Both reference motions; pristine, antisite pair, Ni vacancy and Ti vacancy; default illustrative springs; wave release",
+  "cases": [
+    {
+      "mode": "M",
+      "defect": "pristine",
+      "coordinates": 192,
+      "max_displacement_error_A": 7.97981125622016e-12,
+      "max_velocity_error_A_per_ps": 2.2860668913438076e-10,
+      "relative_energy_error": 1.1102230246251565e-15
+    },
+    {
+      "mode": "M",
+      "defect": "antisite_pair",
+      "coordinates": 192,
+      "max_displacement_error_A": 6.625527817355481e-12,
+      "max_velocity_error_A_per_ps": 1.3446643798431523e-10,
+      "relative_energy_error": 1.3322676295501878e-15
+    },
+    {
+      "mode": "M",
+      "defect": "Ni_vacancy",
+      "coordinates": 189,
+      "max_displacement_error_A": 8.458830857982491e-12,
+      "max_velocity_error_A_per_ps": 2.2225976614720366e-10,
+      "relative_energy_error": 8.881784197001252e-16
+    },
+    {
+      "mode": "M",
+      "defect": "Ti_vacancy",
+      "coordinates": 189,
+      "max_displacement_error_A": 1.2614964628454572e-11,
+      "max_velocity_error_A_per_ps": 3.453729524593996e-10,
+      "relative_energy_error": 4.884981308350689e-15
+    },
+    {
+      "mode": "X",
+      "defect": "pristine",
+      "coordinates": 192,
+      "max_displacement_error_A": 4.643327389253216e-12,
+      "max_velocity_error_A_per_ps": 2.704095974914722e-10,
+      "relative_energy_error": 2.220446049250313e-15
+    },
+    {
+      "mode": "X",
+      "defect": "antisite_pair",
+      "coordinates": 192,
+      "max_displacement_error_A": 3.254150638190567e-12,
+      "max_velocity_error_A_per_ps": 1.6792178758606724e-10,
+      "relative_energy_error": 2.4424906541753444e-15
+    },
+    {
+      "mode": "X",
+      "defect": "Ni_vacancy",
+      "coordinates": 189,
+      "max_displacement_error_A": 3.5041999683904645e-12,
+      "max_velocity_error_A_per_ps": 1.1062808696014231e-10,
+      "relative_energy_error": 6.661338147750939e-16
+    },
+    {
+      "mode": "X",
+      "defect": "Ti_vacancy",
+      "coordinates": 189,
+      "max_displacement_error_A": 5.492058986505286e-12,
+      "max_velocity_error_A_per_ps": 1.9567947262544294e-10,
+      "relative_energy_error": 4.884981308350689e-15
+    }
+  ],
+  "physics_sha256": "4394ceed7ee7d31856802685699ffece0d05113d555bff009d2f6c81a7078853"
+}

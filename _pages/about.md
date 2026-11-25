@@ -35,7 +35,8 @@ redirect_from:
     </div>
 
     <div class="lab-home__actions">
-      <a class="lab-button lab-button--primary" href="{{ '/portfolio/' | relative_url }}">Research Projects</a>
+      <a class="lab-button lab-button--primary" href="{{ '/phonon-lab/' | relative_url }}">Open Phonon Lab <span aria-hidden="true">&nbsp;↗</span></a>
+      <a class="lab-button lab-button--ghost" href="{{ '/portfolio/' | relative_url }}">Research Projects</a>
       <a class="lab-button lab-button--ghost" href="{{ '/cv/' | relative_url }}">Curriculum Vitae</a>
     </div>
 
@@ -54,6 +55,8 @@ redirect_from:
       </div>
     </div>
   </section>
+
+  {% include phonon-lab-feature.html %}
 
   <section class="lab-section">
     <div class="lab-section__header">

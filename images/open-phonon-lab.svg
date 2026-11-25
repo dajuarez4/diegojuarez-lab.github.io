@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="44" viewBox="0 0 220 44" role="img" aria-label="Open Phonon Lab">
+  <rect width="220" height="44" rx="22" fill="#17324d"/>
+  <circle cx="23" cy="22" r="4" fill="#2ad5ff"/>
+  <text x="39" y="27" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="600">Open Phonon Lab</text>
+  <path d="M187 27l10-10m-8 0h8v8" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

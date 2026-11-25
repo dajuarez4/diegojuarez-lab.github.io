@@ -1,0 +1,97 @@
+/* A scoped addition to the existing Academic Pages design. */
+.lab-home__actions { flex-wrap: wrap; }
+.lab-home__actions .lab-button--ghost { margin-left: 0; }
+.lab-home .lab-button { text-decoration: none; }
+.lab-home { grid-template-columns: minmax(0, 1fr); }
+.lab-home > *, .lab-home__intro > *, .psc-wrap, .psc-footer, .psc-dots { min-width: 0; }
+.psc-dots { flex-wrap: wrap; }
+.phonon-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(1.3rem, 3vw, 2.4rem);
+  border: 1px solid var(--lab-line);
+  border-radius: 2rem;
+  background: linear-gradient(135deg, #fffdf8, #f1f6fb);
+  box-shadow: var(--lab-shadow);
+}
+.phonon-feature__copy h2 {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-size: clamp(1.65rem, 2.5vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  color: var(--lab-ink);
+}
+.phonon-feature__copy > p:not(.lab-eyebrow) {
+  color: var(--lab-ink-soft);
+  line-height: 1.7;
+}
+.phonon-feature__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0;
+  margin: 1.1rem 0 1.5rem;
+  list-style: none;
+}
+.phonon-feature__tags li {
+  margin: 0;
+  padding: 0.32rem 0.65rem;
+  border: 1px solid #d9e4ee;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: #36516e;
+  background: #fff;
+}
+.phonon-feature__copy > .phonon-feature__note {
+  margin: 0.85rem 0 0;
+  font-size: 0.73rem;
+}
+.lab-home .phonon-feature__preview,
+.lab-home .phonon-feature__preview:hover {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dce4ed;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #172b43;
+  text-decoration: none;
+  box-shadow: 0 16px 38px #172b4312;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.lab-home .phonon-feature__preview:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 42px #172b4320;
+}
+.phonon-feature__preview-heading,
+.phonon-feature__preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.phonon-feature__preview-heading { border-bottom: 1px solid #edf1f5; }
+.phonon-feature__preview-footer { border-top: 1px solid #edf1f5; color: #65758a; }
+.phonon-feature__preview-footer > span { color: #172b43; font-size: 1rem; }
+.phonon-feature__status { display: inline-flex; align-items: center; gap: 0.45rem; }
+.phonon-feature__status > span { width: 7px; height: 7px; border-radius: 50%; background: #269a85; }
+.phonon-feature__preview img { display: block; width: 100%; height: auto; margin: 0; }
+.phonon-feature a:focus-visible,
+a.phonon-feature__preview:focus-visible { outline: 3px solid #2789e3; outline-offset: 5px; }
+@media (max-width: 1050px) {
+  .phonon-feature { grid-template-columns: minmax(0, 1fr); }
+  .phonon-feature__preview { width: 100%; max-width: 36rem; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-home .phonon-feature__preview,
+  .lab-home .phonon-feature__preview:hover { transform: none; transition: none; }
+}

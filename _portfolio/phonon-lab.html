@@ -1,0 +1,44 @@
+---
+title: "NiTi Phonon Lab"
+excerpt: "An interactive five-shell harmonic model: change atomic masses, spring constants, vacancies and antisites, then explore how the lattice moves."
+collection: portfolio
+permalink: /portfolio/phonon-lab/
+---
+
+<div class="research-project">
+  <div class="research-project__intro">
+    <p class="research-project__lede">
+      Explore how point defects change collective vibrations in a B2 lattice.
+      NiTi Phonon Lab connects editable atomic masses and force constants to the
+      resulting spring motion, normal-mode frequencies, and mode mixing.
+    </p>
+    <p>
+      Start with an M<sub>5</sub>′ diagonal reference or an X<sub>5</sub>′ reference
+      moving into and out of the page. Add a vacancy, replace one species, or
+      exchange a Ni–Ti pair. The model recalculates the motion after each change.
+    </p>
+  </div>
+  <div class="research-project__actions">
+    <a class="lab-button lab-button--primary" href="{{ '/phonon-lab/' | relative_url }}">Open Phonon Lab ↗</a>
+    <a class="lab-button lab-button--ghost" href="{{ '/phonon-lab/downloads/NiTi_BvK_playground.html' | relative_url }}" download>Download offline version</a>
+    <a class="lab-button lab-button--ghost" href="https://github.com/dajuarez4/diegojuarez-lab.github.io/tree/master/phonon-lab">Source code</a>
+  </div>
+  <div class="research-project__media">
+    <img src="{{ '/images/phonon-lab-preview.webp' | relative_url }}"
+         alt="The NiTi spring network in the interactive phonon model" loading="lazy">
+  </div>
+  <h2>What you can explore</h2>
+  <ul>
+    <li>Ni and Ti masses, chemical spring constants, and five neighbor shells.</li>
+    <li>Vacancies, single antisites, and composition-preserving antisite pairs.</li>
+    <li>A matched normal mode or the release of the original wave into the modified lattice.</li>
+    <li>Atomic displacements, forces, mode mixing, and downloadable trajectories.</li>
+  </ul>
+  <p>
+    The simulation solves a three-dimensional periodic harmonic lattice,
+    displayed as a [100] projection. Default springs are illustrative rather
+    than fitted NiTi force constants. Defective lattices generally lose the
+    exact symmetry labels of the pristine reference modes; this is a tool for
+    exploring the chosen model, not a prediction of a transformation temperature.
+  </p>
+</div>
