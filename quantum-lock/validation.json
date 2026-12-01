@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-01",
+  "physics_unittests": 9,
+  "browser_engine_parity": {
+    "traces": 360,
+    "matched_snapshots": 4680,
+    "tolerance": 1e-12,
+    "shared_python_source": true
+  },
+  "terminal_game": {
+    "six_levels_won": true,
+    "command": "python3 play.py",
+    "actions": [
+      "X",
+      "H",
+      "Z",
+      "H",
+      "Z",
+      "H",
+      "ISOLATE",
+      "WAIT",
+      "H",
+      "Z",
+      "ISOLATE",
+      "WAIT",
+      "H"
+    ]
+  },
+  "browser_checks": {
+    "Chrome": [
+      {
+        "name": "desktop",
+        "all_six_winnable": true,
+        "touch": false,
+        "horizontal_overflow": false,
+        "browser_errors": [],
+        "initial_ready_ms": 976,
+        "decoded_asset_bytes": 117706,
+        "cellular_profile": null
+      },
+      {
+        "name": "phone",
+        "all_six_winnable": true,
+        "touch": true,
+        "horizontal_overflow": false,
+        "browser_errors": [],
+        "initial_ready_ms": 2404,
+        "decoded_asset_bytes": 117706,
+        "cellular_profile": "150ms latency, 150 KiB/s download, 75 KiB/s upload; cold cache"
+      },
+      {
+        "name": "small-phone",
+        "all_six_winnable": true,
+        "touch": true,
+        "horizontal_overflow": false,
+        "browser_errors": [],
+        "initial_ready_ms": 866,
+        "decoded_asset_bytes": 117706,
+        "cellular_profile": null
+      }
+    ],
+    "WebKit": [
+      {
+        "name": "desktop",
+        "all_six_winnable": true,
+        "touch": false,
+        "horizontal_overflow": false,
+        "browser_errors": [],
+        "initial_ready_ms": 871,
+        "decoded_asset_bytes": 4764,
+        "cellular_profile": null
+      },
+      {
+        "name": "phone",
+        "all_six_winnable": true,
+        "touch": true,
+        "horizontal_overflow": false,
+        "browser_errors": [],
+        "initial_ready_ms": 768,
+        "decoded_asset_bytes": 4764,
+        "cellular_profile": null
+      },
+      {
+        "name": "small-phone",
+        "all_six_winnable": true,
+        "touch": true,
+        "horizontal_overflow": false,
+        "browser_errors": [],
+        "initial_ready_ms": 691,
+        "decoded_asset_bytes": 4764,
+        "cellular_profile": null
+      }
+    ]
+  },
+  "cold_page_bytes": 128087,
+  "runtime_external_requests": 0,
+  "physical_phone_or_carrier_tested": false,
+  "mobile_validation": "Touch emulation and throttled network in headless browsers; not a measurement on a physical handset."
+}

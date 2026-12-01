@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172b43">
+  <meta name="description" content="Open six quantum locks with a molecular qubit. A free, touch-friendly physics game about superposition, phase and coherence, with a Python simulation engine.">
+  <title>Quantum Lock · Diego Juarez Academy</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#operations">Skip to the game controls</a>
+  <nav class="sitebar" aria-label="Website navigation">
+    <a class="site-brand" href="../"><span class="mini-orbit" aria-hidden="true"></span>Diego Juarez <span>/ Academy</span></a>
+    <div><a href="../academy/">All activities</a><button id="about-open" class="text-button">How it works</button></div>
+  </nav>
+  <header class="hero">
+    <div><p class="eyebrow">A MOLECULAR QUBIT ADVENTURE</p><h1>Quantum <span>Lock</span><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="23" width="27" height="20" rx="5"/><path d="M16 23v-8a10 10 0 0 1 20 0v3"/><circle cx="25" cy="32" r="2"/></svg></h1><p class="hero-copy">One molecule. Six locks. Learn to control a qubit.</p></div>
+    <div class="progress-block"><p><strong id="completed-count">0</strong> of 6 locks opened <span id="total-stars" aria-label="Stars earned">0 ★</span></p><div id="level-nav" class="level-nav" role="group" aria-label="Choose an unlocked level"></div></div>
+  </header>
+  <main class="game-layout" id="game">
+    <section class="mission panel" aria-labelledby="mission-title">
+      <div class="mission-heading"><span id="level-caption" class="eyebrow">LOCK 1 / 6</span><span class="topic" id="topic">Bit flip</span></div>
+      <h2 id="mission-title">Turn the key</h2>
+      <p id="goal" class="goal">Move the qubit from zero to one with a single pulse.</p>
+      <div class="target-card"><span>Your target</span><strong id="target">|1⟩</strong><p>Reach at least <b>95%</b> target-state fidelity.</p></div>
+      <div class="budget"><span>Moves remaining</span><strong id="remaining">1</strong></div>
+      <div class="requirement" id="noise-requirement" hidden><span class="requirement-ring" id="wait-mark" aria-hidden="true"></span><span>Pass through noise in a coherent superposition.</span></div>
+      <details class="hint"><summary>Need a hint?</summary><p id="hint-text"></p></details>
+      <p class="mission-note">Every lock has a winning route. Retry as often as you like.</p>
+    </section>
+
+    <section class="laboratory panel" aria-label="Molecular qubit and operations">
+      <div class="lab-heading"><div><span class="eyebrow">YOUR MOLECULAR QUBIT</span><h2 id="state-label">|0⟩</h2></div><span class="isolation-tag" id="isolation-tag">Environment exposed</span></div>
+      <div class="board-wrap"><canvas id="molecule" role="img" aria-label="A rotating view of a fixed terbium molecular scaffold, illustrating the physical setting for the model qubit."></canvas><div class="board-caption"><span class="atom-key"><i></i>Terbium center</span><button class="text-button" id="rotation" aria-pressed="false">Pause rotation</button></div><div class="lock-indicator" id="lock-indicator" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="11" y="23" width="27" height="20" rx="5"/><path d="M16 23v-8a10 10 0 0 1 20 0v8"/><circle cx="25" cy="32" r="2"/></svg></div></div>
+      <div class="operations" id="operations" tabindex="-1"><div class="control-heading"><h3>Choose your operation</h3><button class="text-button" id="retry">Retry level</button></div><div class="gate-buttons" role="group" aria-label="Quantum operations"><button class="gate" data-action="X" disabled><strong>X</strong><span>Flip</span></button><button class="gate" data-action="H" disabled><strong>H</strong><span>Superpose</span></button><button class="gate" data-action="Z" disabled><strong>Z</strong><span>Change phase</span></button><button class="gate protect" data-action="ISOLATE" disabled><strong aria-hidden="true">◇</strong><span>Isolate</span></button><button class="gate noise" data-action="WAIT" disabled><strong aria-hidden="true">∿</strong><span>Wait</span></button></div><p id="operation-help" class="operation-help">Use the highlighted operations to open this lock.</p></div>
+      <div class="sequence-wrap"><span class="eyebrow">YOUR SEQUENCE</span><ol id="sequence" class="sequence" aria-label="Operations applied"></ol><p class="empty-sequence" id="empty-sequence">Your first move goes here.</p></div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite"><strong id="feedback-title">Ready when you are.</strong><p id="feedback-text">Choose an operation to begin.</p><button id="next-level" class="primary" hidden>Next lock</button><button id="failed-retry" class="primary" hidden>Try again</button></div>
+    </section>
+
+    <aside class="readouts panel" aria-label="Quantum state readouts">
+      <div class="readout-heading"><h2>Inside the state</h2><span class="topic">Live model</span></div>
+      <section class="population-readout"><h3>Measurement probabilities</h3><div class="probability"><span>|0⟩</span><div><i id="p0-bar"></i></div><output id="p0">100%</output></div><div class="probability one"><span>|1⟩</span><div><i id="p1-bar"></i></div><output id="p1">0%</output></div><p>Probabilities for a measurement in the zero/one basis.</p></section>
+      <section class="phase-readout"><div><h3>Phase & coherence</h3><p id="phase-description">No relative phase to display.</p></div><svg id="phase-clock" viewBox="0 0 88 88" role="img" aria-label="Transverse Bloch vector: angle shows relative phase and length shows coherence"><circle cx="44" cy="44" r="33"/><path d="M11 44h66M44 11v66"/><line id="phase-hand" x1="44" y1="44" x2="44" y2="44"/><circle id="phase-tip" cx="44" cy="44" r="4"/></svg></section>
+      <section><div class="meter-label"><h3>Coherence</h3><output id="coherence">0%</output></div><div class="meter"><i id="coherence-bar"></i></div><p class="readout-note" id="coherence-note">A pure |0⟩ or |1⟩ has zero coherence in this measurement basis.</p></section>
+      <section><div class="meter-label"><h3>Target fidelity</h3><output id="fidelity">0%</output></div><div class="meter fidelity-meter"><i id="fidelity-bar"></i><b title="95% target threshold"></b></div><p class="readout-note" id="fidelity-note">The lock opens at 95% when its mission is complete.</p></section>
+      <details class="math-details"><summary>Connect it to class</summary><p>The simulator tracks a density matrix, so it can show both pure states and mixtures.</p><div class="matrix" aria-label="Density matrix"><span>ρ =</span><div><output id="rho00">1.00</output><output id="rho01">0.00</output><output id="rho10">0.00</output><output id="rho11">0.00</output></div></div><p>Purity: <output id="purity">1.00</output>. A pure state can have zero coherence in this basis, as |0⟩ does.</p></details>
+    </aside>
+  </main>
+  <footer class="game-footer"><p>A teaching model of two selected molecular spin levels. The molecule provides the setting; the state readouts come from the qubit model.</p><a href="engine.py" download>Python source</a><button class="text-button" id="about-footer">Physics & credits</button></footer>
+  <noscript><p class="noscript">Enable JavaScript to play the browser version, or download engine.py and play.py to play with Python locally.</p></noscript>
+  <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-heading"><h2 id="about-title">From tiny magnet to qubit</h2><button class="text-button" id="about-close">Close</button></div><p>A single-molecule magnet can retain a magnetic orientation. Quantum information also requires preparation, relative-phase control and readout of selected spin states.</p><h3>What the game calculates</h3><p>X, H and Z are ideal one-qubit gates. Wait applies a dephasing channel that preserves the populations and scales transverse coherence by 0.20, or 0.96 after isolation. Those numbers are chosen for this puzzle, not fitted to a molecule. The fidelity meter computes overlap with the target state; it is not a random measurement.</p><p>The phase clock is the transverse Bloch vector. Its angle represents relative phase when coherence is nonzero; its length represents coherence. The molecule rotates only as a camera view. Atomic motion, spin relaxation, temperature, a magnetic barrier and physical gate durations are not simulated.</p><h3>Why you can win</h3><p>Every level has a verified solution. There is no timer, no random failure and no need to guess a measurement result. Your progress is saved on this device when browser storage is available.</p><h3>Python, made for a phone</h3><p>The engine is written in Python and compiled ahead of time with Transcrypt. Playing needs no Python installation, account or external script download. On the command line, run <code>python3 play.py</code> from the game folder.</p><h3>Sources & credits</h3><p>Concept sequence inspired by <a href="https://doi.org/10.1088/1361-648X/ae87ef" target="_blank" rel="noopener">Roy & Basu (2026)</a>. The fixed TbPc2 scaffold uses the published GGA coordinates from <a href="https://doi.org/10.1039/C8CC09321K" target="_blank" rel="noopener">Ramanantoanina et al. (2019), ESI Table S2</a>, used under CC BY-NC 3.0. No new DFT calculation is presented.</p><p>Created for Diego Juarez Academy. The learning model does not assign the electronic or nuclear encoding of an experimental TbPc2 device.</p></dialog>
+  <dialog id="victory-dialog" aria-labelledby="victory-title"><div class="victory-emblem" aria-hidden="true">✦</div><p class="eyebrow">ALL SIX LOCKS OPENED</p><h2 id="victory-title">You controlled the qubit.</h2><p>You prepared a state, changed its phase, used interference and protected coherence through noise.</p><p class="victory-stars" id="victory-stars">18 / 18 stars</p><p class="victory-takeaway">A tiny magnetic memory is the beginning.<br>Coherent control makes quantum information useful.</p><div class="victory-actions"><button id="victory-replay" class="primary">Explore the levels</button><a href="../academy/">Back to Academy</a></div></dialog>
+</body>
+</html>

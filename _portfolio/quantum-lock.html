@@ -1,0 +1,22 @@
+---
+title: "Quantum Lock: Molecular Qubit Game"
+excerpt: "Six winnable puzzles about quantum states, phase, interference and coherence, with a Python engine and a mobile browser interface."
+collection: portfolio
+permalink: /portfolio/quantum-lock/
+---
+
+<div class="research-project">
+  <div class="research-project__intro">
+    <p class="research-project__lede">Prepare, control and protect a model molecular qubit. Quantum Lock connects the states and gates from a quantum-computing class to the challenges of molecular spin hardware.</p>
+    <p>Six short puzzles introduce bit flips, superposition, relative phase, interference and environmental dephasing. Every level has a verified winning route, with hints, retries and a clear goal.</p>
+  </div>
+  <div class="research-project__actions">
+    <a class="lab-button lab-button--primary" href="{{ '/quantum-lock/' | relative_url }}">Play Quantum Lock</a>
+    <a class="lab-button lab-button--ghost" href="{{ '/academy/' | relative_url }}">Explore the Academy</a>
+    <a class="lab-button lab-button--ghost" href="{{ '/quantum-lock/engine.py' | relative_url }}" download>Python engine</a>
+  </div>
+  <h2>The same model, on a phone or in Python</h2>
+  <p>The state engine is written in Python and compiled ahead of time into a small browser module. The game uses static files hosted on this website, with no account, external runtime or server required. A terminal version runs with Python's standard library.</p>
+  <h2>Scope of the simulation</h2>
+  <p>Ideal one-qubit gates and a specified dephasing channel act on two selected model spin states. The visible TbPc2 scaffold provides context; the game does not calculate a magnetic barrier, relaxation rate, physical gate time or coherence time for the molecule. A high-fidelity simulator state opens a lock deterministically.</p>
+</div>
