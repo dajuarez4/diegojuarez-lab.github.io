@@ -8,7 +8,11 @@ const canvas = $('track'), ctx = canvas.getContext('2d');
 
 function snapshot() { return JSON.parse(JSON.stringify(engine.view(game))); }
 function press(action) {
-  if (!engine || !engine.control(game, action)) return;
+  if (!engine) return;
+  if (action !== 'PLAY' && game.status !== 'running') {
+    engine.control(game, 'PLAY');accumulator = 0;last = null;
+  }
+  if (!engine.control(game, action)) return;
   if (action === 'PLAY') { accumulator = 0;last = null; }
   state = snapshot();
   updateUI();draw();
@@ -18,7 +22,7 @@ function updateUI() {
   const running = state.status === 'running';
   for (const button of buttons) {
     const action = button.dataset.action;
-    button.disabled = action !== 'PLAY' && (!running || action === 'JUMP' && state.height > .01 || action === 'SHIELD' && state.shield_cd > 0 || action === 'COOL' && state.cool_cd > 0);
+    button.disabled = running && (action === 'SHIELD' && state.shield_cd > 0 || action === 'COOL' && state.cool_cd > 0);
     button.classList.toggle('recommended', running && state.suggested === action && !button.disabled);
     button.classList.toggle('active-shield', action === 'SHIELD' && state.shielding);
     button.classList.toggle('active-cool', action === 'COOL' && state.cooling);
@@ -40,9 +44,9 @@ function updateUI() {
   if (!running) {
     $('overlay-tag').textContent = state.status === 'ready' ? 'READY?' : state.status === 'won' ? 'YOU DID IT!' : 'ONE MORE TRY?';
     $('overlay-title').innerHTML = state.status === 'ready' ? 'Get your molecule<br>to the flag.' : state.status === 'won' ? 'You win!' : 'Almost there.';
-    $('overlay-text').textContent = state.status === 'ready' ? 'An easy run. Three hearts. You can do it.' : state.status === 'won' ? 'Your molecule made it through the noise.' : 'Tap Again. The glowing buttons will guide you.';
+    $('overlay-text').textContent = state.status === 'ready' ? 'Tap Jump to start your run.' : state.status === 'won' ? 'Your molecule made it through the noise.' : 'Tap Jump or Again to try another run.';
   }
-  $('small-help').textContent = running ? 'Shield saves one bump. Cool slows everything down.' : state.status === 'won' ? 'A little protection makes a difference. Want another run?' : state.status === 'lost' ? 'No penalty. Try as many times as you like.' : 'Tap Play. The glowing button will help you along.';
+  $('small-help').textContent = running ? 'Shield saves one bump. Cool slows everything down.' : state.status === 'won' ? 'A little protection makes a difference. Want another run?' : state.status === 'lost' ? 'Tap Jump or Again. Try as many times as you like.' : 'Tap Jump or Play to start. Use your fingers on the buttons.';
   if (state.status !== lastStatus && !running) $('coach').setAttribute('aria-live', 'polite');
   lastStatus = state.status;
 }

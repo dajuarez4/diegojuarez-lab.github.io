@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <meta name="description" content="A simple dinosaur-style runner: help a molecular magnet reach the flag with five big touch controls."><title>Molecule Run · Diego Juarez Academy</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=runner1"><script type="module" src="app.js?v=runner1"></script>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=touch2"><script type="module" src="app.js?v=touch2"></script>
 </head><body>
 <svg class="symbols" aria-hidden="true"><defs>
 <symbol id="jump-icon" viewBox="0 0 32 32"><circle cx="19" cy="6" r="3"/><path d="m16 11-5 6-6 1m11-7 5 5 6-2m-11-3-2 10 6 5m-6-5-7 5M3 29h26"/></symbol>
@@ -17,17 +17,17 @@
 <section class="race" aria-label="Side-scrolling molecular magnet runner">
 <div class="progress-track" role="progressbar" aria-label="Distance to the finish" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress"></i><span aria-hidden="true">⚑</span></div>
 <canvas id="track" role="img" aria-label="A molecular magnet runs automatically. Jump over orange heat and duck under teal vibration waves."></canvas>
-<div id="overlay" class="overlay"><span id="overlay-tag">READY?</span><h2 id="overlay-title">Get your molecule<br>to the flag.</h2><p id="overlay-text">An easy run. Three hearts. You can do it.</p></div>
+<div id="overlay" class="overlay"><span id="overlay-tag">READY?</span><h2 id="overlay-title">Get your molecule<br>to the flag.</h2><p id="overlay-text">Tap Jump to start your run.</p></div>
 <div id="coach" class="coach" role="status" aria-live="polite">Jump over heat. Duck under waves.</div>
-</section>
 <div class="controls" role="group" aria-label="Five touch controls">
-<button data-action="JUMP" disabled aria-label="Jump over heat"><svg aria-hidden="true"><use href="#jump-icon"/></svg><span>Jump</span></button>
-<button data-action="DUCK" disabled aria-label="Duck under vibration waves"><svg aria-hidden="true"><use href="#duck-icon"/></svg><span>Duck</span></button>
-<button data-action="SHIELD" disabled aria-label="Shield: protect against one bump"><svg aria-hidden="true"><use href="#shield-icon"/></svg><span>Shield</span></button>
-<button data-action="COOL" disabled aria-label="Cool: slow the game for a moment"><svg aria-hidden="true"><use href="#cool-icon"/></svg><span>Cool</span></button>
+<button data-action="JUMP" aria-label="Jump over heat"><svg aria-hidden="true"><use href="#jump-icon"/></svg><span>Jump</span></button>
+<button data-action="DUCK" aria-label="Duck under vibration waves"><svg aria-hidden="true"><use href="#duck-icon"/></svg><span>Duck</span></button>
+<button data-action="SHIELD" aria-label="Shield: protect against one bump"><svg aria-hidden="true"><use href="#shield-icon"/></svg><span>Shield</span></button>
+<button data-action="COOL" aria-label="Cool: slow the game for a moment"><svg aria-hidden="true"><use href="#cool-icon"/></svg><span>Cool</span></button>
 <button data-action="PLAY" class="play" aria-label="Play"><svg aria-hidden="true"><use id="play-symbol" href="#play-icon"/></svg><span id="play-label">Play</span></button>
 </div>
-<p id="small-help" class="small-help">Tap Play. The glowing button will help you along.</p>
+</section>
+<p id="small-help" class="small-help">Tap Jump or Play to start. Use your fingers on the buttons.</p>
 </main>
 <footer><p>Inspired by molecular magnets: heat and vibrations can disturb spins.</p><span>This runner is a teaching metaphor, not a molecular simulation.</span></footer>
 <noscript>Enable JavaScript to play this game.</noscript>

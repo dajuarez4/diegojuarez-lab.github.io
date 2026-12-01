@@ -94,8 +94,17 @@
       ]
     }
   ],
-  "cold_page_bytes": 98223,
+  "cold_page_bytes": 100361,
   "external_runtime_requests": 0,
   "scope": "Runner game metaphor, not a quantum-state, phonon, or magnetic relaxation simulation.",
-  "mobile_test_scope": "Browser touch emulation, viewport bounds and throttled network; not a physical handset or carrier measurement."
+  "mobile_test_scope": "Browser touch emulation, viewport bounds and throttled network; not a physical handset or carrier measurement.",
+  "touch_controls": {
+    "revision": "touch2",
+    "all_five_inside_game_screen": true,
+    "tap_targets_unobstructed": true,
+    "jump_tap_starts_and_jumps": true,
+    "tested_profiles": 5,
+    "minimum_tested_target_width_px": 44,
+    "minimum_tested_target_height_px": 48
+  }
 }

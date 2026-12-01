@@ -4,7 +4,7 @@ A simple dinosaur-style runner, replacing the more complicated Quantum Lock
 puzzle at the same /quantum-lock/ URL. The Academy calls it Molecule Run.
 
 PLAY
-  Press Play. Run to the flag without losing all three hearts.
+  Tap Jump or Play. Run to the flag without losing all three hearts.
   Jump over orange heat; duck under teal vibration waves. The correct button
   lights up as each obstacle approaches. A perfect run takes about 24 seconds;
   using Cool makes it longer and gives more reaction time. There is no deadline.
@@ -17,7 +17,9 @@ FIVE CONTROLS
   Play / Restart / Again: start or try again, always the same fifth button. R.
   Space also starts the game when it is not running.
 
-There are exactly five buttons. No gates, equations, sidebars, move budgets,
+There are exactly five large colored buttons inside the bottom of the game
+frame. All five are visible before the run starts; tapping Jump starts the
+run and jumps immediately. No gates, equations, sidebars, move budgets,
 levels, menus, random hazards or required drag gestures. Switching away from
 the browser stops advancement until the page is visible again. All primary
 controls stay in the viewport on the tested phone layouts.

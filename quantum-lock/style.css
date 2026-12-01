@@ -5,3 +5,22 @@
 @media(max-height:700px){.runner{padding-top:10px;padding-bottom:6px}.sitebar{min-height:36px;padding-top:3px;padding-bottom:3px}header{margin-bottom:10px}.eyebrow{display:none}h1{font-size:1.85rem}.race{min-height:170px;max-height:350px}.controls{margin-top:10px}.controls button{min-height:68px;padding:7px 2px;gap:4px}.controls svg{width:23px;height:23px}.small-help{margin-top:7px;font-size:.74rem}footer{font-size:.68rem;padding-bottom:8px}footer span{display:none}.overlay{top:14%}.overlay h2{font-size:1.7rem}.overlay p{font-size:.77rem;margin-top:8px}}
 @media(max-height:450px){.runner{padding:7px 20px 5px;max-width:780px}.sitebar{min-height:29px}.sitebar>a{font-size:.74rem;min-height:22px}header{margin-bottom:6px}h1{font-size:1.35rem}.hearts{font-size:1rem}.race{min-height:130px}.overlay{top:17%}.overlay h2{font-size:1.35rem;margin-top:5px}.overlay>span{display:none}.overlay p{font-size:.72rem;margin-top:5px}.controls{margin-top:7px;gap:8px}.controls button{min-height:52px;flex-direction:row;gap:8px}.controls svg{width:21px;height:21px}.controls span{font-size:.78rem}.small-help{font-size:.68rem;margin-top:5px;min-height:15px}footer{font-size:.64rem;padding:0 10px 5px}.coach{font-size:.74rem;bottom:4px}.progress-track{top:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* The five touch controls are part of the game screen itself. */
+.race{--control-space:112px;min-height:295px}
+#track{height:calc(100% - var(--control-space));bottom:auto}
+.coach{bottom:calc(var(--control-space) + 8px)}
+.controls{position:absolute;z-index:5;left:12px;right:12px;bottom:12px;margin:0!important;padding:10px 0 0;border-top:1px solid #e9edf3;background:#fff;gap:9px}
+.controls button{border-width:2px;min-height:79px;color:#65409a;background:#f5effd;border-color:#d6c5ec;user-select:none;-webkit-user-select:none}
+.controls button[data-action="JUMP"]{background:#754ab5;border-color:#754ab5;color:white}
+.controls button[data-action="DUCK"]{background:#e9f6f1;border-color:#b0d9cd;color:#187567}
+.controls button[data-action="SHIELD"]{background:#eef4ff;border-color:#bfceec;color:#3b62a2}
+.controls button[data-action="COOL"]{background:#eaf7ff;border-color:#b8deed;color:#217b9d}
+.controls button:disabled{opacity:.6;color:#788496;background:#f0f3f7;border-color:#dce3eb}
+.controls button.active-shield:disabled{color:#187567;background:#e9f7f4;border-color:#7cc1b3;opacity:1}
+.controls button.active-cool:disabled{color:#217b9d;background:#eaf5ff;border-color:#8ec4df;opacity:1}
+.controls .recommended{box-shadow:0 0 0 4px #ac8cd94d}
+.controls .play{background:#20314b;color:white;border-color:#20314b}
+@media(max-width:600px){.race{--control-space:105px;max-height:480px;min-height:295px}.controls{left:9px;right:9px;bottom:10px;gap:6px;padding-top:8px}.controls button{min-height:77px;border-radius:11px}.controls span{font-size:.78rem}.overlay{top:12%}.overlay h2{font-size:1.8rem}}
+@media(max-height:700px){.race{--control-space:91px;min-height:260px;max-height:400px}.controls{bottom:9px;padding-top:7px}.controls button{min-height:66px}.overlay{top:11%}.overlay h2{font-size:1.6rem}}
+@media(max-height:450px){.race{--control-space:73px;min-height:218px;max-height:none}.controls{bottom:7px;padding-top:6px}.controls button{min-height:52px}.overlay{top:8%}.overlay h2{font-size:1.25rem}.overlay p{margin-top:5px}.controls span{font-size:.78rem}.coach{bottom:calc(var(--control-space) + 4px)}}
