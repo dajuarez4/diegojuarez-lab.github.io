@@ -1,81 +1,53 @@
-QUANTUM LOCK — A MOLECULAR QUBIT GAME
+MOLECULE RUN — FIVE-CONTROL SMM RUNNER
 
-Play the browser version
-  Serve this folder with any static web server. For example, from the website
-  repository root run python3 -m http.server 8000, then open
-  http://localhost:8000/quantum-lock/ on that computer.
+A simple dinosaur-style runner, replacing the more complicated Quantum Lock
+puzzle at the same /quantum-lock/ URL. The Academy calls it Molecule Run.
 
-  Public deployment path:
+PLAY
+  Press Play. Run to the flag without losing all three hearts.
+  Jump over orange heat; duck under teal vibration waves. The correct button
+  lights up as each obstacle approaches. A perfect run takes about 24 seconds;
+  using Cool makes it longer and gives more reaction time. There is no deadline.
+
+FIVE CONTROLS
+  Jump: tap to jump. Space / Up on a keyboard.
+  Duck: tap to crouch for a generous interval. Down on a keyboard.
+  Shield: protect against one bump; recharges automatically. S on a keyboard.
+  Cool: slow the whole game for four seconds; recharges. C on a keyboard.
+  Play / Restart / Again: start or try again, always the same fifth button. R.
+  Space also starts the game when it is not running.
+
+There are exactly five buttons. No gates, equations, sidebars, move budgets,
+levels, menus, random hazards or required drag gestures. Switching away from
+the browser stops advancement until the page is visible again. All primary
+controls stay in the viewport on the tested phone layouts.
+
+PYTHON AND HOSTING
+  The authoritative game and collision logic is in engine.py. Transcrypt 3.9.5
+  precompiles it to generated/*.js, keeping the phone download small. Rendering
+  and the five controls are in app.js. No CDN, external font, API or Python
+  runtime is downloaded by visitors. All files are served by GitHub Pages.
+
+  To play locally, run python3 play.py, or python3 play.py --port 8001.
+  This uses only Python's standard library and opens the browser automatically.
+  For a phone on cellular, use the public HTTPS game URL:
   https://dajuarez4.github.io/diegojuarez-lab.github.io/quantum-lock/
-  This is the deployment destination, not proof that a branch is published.
 
-  GitHub Pages serves every runtime asset from this folder. There are no CDN
-  scripts, external fonts, API requests, accounts, or Python-runtime downloads.
-  A phone on cellular data can use the public HTTPS URL after deployment.
-  Opening index.html directly using file:// is not supported by ES modules.
+  After changing engine.py:
+    python3 -m pip install -r requirements-build.txt
+    python3 build_browser.py
+    python3 -m unittest discover -s tests -v
+  Commit engine.py and the regenerated .js files together.
 
-Play the Python version
-  cd quantum-lock
-  python3 play.py
-  The terminal game needs only Python's standard library, with no installation.
-  Commands are X, H, Z, ISOLATE, WAIT, HINT, RETRY and QUIT.
+SCIENCE AND LIMITS
+  Molecular magnets can be disturbed by thermal fluctuations and vibrations.
+  This game introduces that motivation with a cartoon molecular character.
+  It does not calculate quantum states, coherence, magnetic relaxation, a
+  barrier, a temperature, or spin-phonon coupling. Jumping and ducking are
+  gameplay metaphors. Cool slows game time, including jumps; it does not claim
+  that cooling makes real phonons travel more slowly. Shielding is a fictional
+  one-hit power-up. The drawing is not a particular TbPc2 structure or MD run.
 
-Rebuild the browser engine after changing Python
-  python3 -m pip install -r requirements-build.txt
-  python3 build_browser.py
-  Commit engine.py and the regenerated generated/*.js together.
-  Transcrypt 3.9.5 compiles the Python engine ahead of time. The browser and
-  terminal versions share the same source; app.js draws the interface only.
-  The shipped generated files let visitors play without the build compiler.
-
-Verification
-  python3 -m unittest discover -s tests -v
-  Physics checks use independent complex density-matrix calculations, and a
-  breadth-first search verifies a shortest winning route for every level.
-  The browser release is also checked against CPython for matching results.
-
-Mobile behavior
-  Portrait layout; touch and keyboard controls; no hover-only actions or drag
-  gestures required. Reduced-motion preferences are respected. Rotation can
-  be paused. Progress is saved locally when storage is available; blocked
-  browser storage does not prevent play. No personal data is collected.
-
-What the model means
-  The qubit is one selected two-level subspace, represented by a Bloch vector.
-  H, X and Z are ideal unitary gates. WAIT is a dephasing channel, multiplying
-  the transverse Bloch components by 0.20 (exposed) or 0.96 (isolated), without
-  changing populations. This is completely positive and trace preserving.
-  These values define a winnable teaching puzzle; they are not TbPc2 parameters.
-  Win: at least 95% overlap with the pure target state, plus the level's noise
-  requirement. There is no random measurement or timed failure.
-  A density matrix makes equal populations with different coherence visible.
-
-  Coherence is basis-dependent: the meter is sqrt(rx^2+ry^2)=2|rho01|.
-  A pure |0> or |1> has zero value on this meter, despite purity one.
-  A noisy mixed state can retain populations but lose transverse coherence.
-  A later unitary cannot restore the purity lost to this channel.
-  The readouts are simulator diagnostics, not extra physical measurements.
-
-  Magnetic bistability and qubit coherence are distinct. The game does not
-  compute magnetic hysteresis, a barrier, spin-phonon rates, temperature,
-  physical pulse times, or a molecule-specific electronic/nuclear encoding.
-
-Molecule and attribution
-  The fixed TbPc2 geometry is from Ramanantoanina et al., Chem. Commun. (2019),
-  DOI 10.1039/C8CC09321K, ESI Table S2, GGA PBE column. It has 113 atoms and was
-  sourced as a neutral scaffold. The camera rotates; atoms do not undergo MD.
-  CC BY-NC 3.0, as stated on the source article; educational noncommercial use.
-  The game does not present a new DFT result or reproduce the charged 2003 salt.
-  Review: Roy & Basu (2026), DOI 10.1088/1361-648X/ae87ef.
-
-  Transcrypt runtime: copyright Jacques de Hooge / GEATEC engineering,
-  Apache License 2.0. See THIRD_PARTY_NOTICES.txt.
-
-Every lock has a solution
-  1: X
-  2: H
-  3: Z
-  4: H Z H
-  5: ISOLATE WAIT
-  6: H Z ISOLATE WAIT H
-  Extra moves can earn fewer stars; a successful lock is always a win.
+  Background: Roy & Basu (2026), DOI 10.1088/1361-648X/ae87ef.
+  Runtime: Transcrypt / Jacques de Hooge / GEATEC engineering, Apache 2.0;
+  see THIRD_PARTY_NOTICES.txt and TRANSCRYPT_LICENSE.txt.

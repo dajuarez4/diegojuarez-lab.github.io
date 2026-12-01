@@ -1,139 +1,117 @@
-"""Independent density-matrix checks and reachability of every puzzle."""
-from collections import deque
+"""Runner physics, forgiving controls, collision bounds and winning routes."""
 import importlib.util
 import json
-import math
 from pathlib import Path
-import random
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("lock_engine", ROOT / "engine.py")
-engine = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(engine)
+spec = importlib.util.spec_from_file_location("runner_engine", ROOT / "engine.py")
+e = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(e)
 
 
-def matmul(a, b):
-    return [[sum(a[i][k] * b[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+def run_route(cooled=False, dt=1/120):
+    game = e.create_game()
+    e.control(game, "PLAY")
+    for _ in range(10000):
+        state = e.view(game)
+        if state["status"] != "running":
+            return game
+        if cooled and game["cool_cd"] <= 0:
+            e.control(game, "COOL")
+        if 0 < state["next_distance"] < 75:
+            if state["next_kind"] == "heat" and state["height"] == 0:
+                e.control(game, "JUMP")
+            elif state["next_kind"] == "wave" and not state["ducking"]:
+                e.control(game, "DUCK")
+        e.tick(game, dt)
+    return game
 
 
-def density(r):
-    x, y, z = r
-    return [[(1 + z) / 2, (x - 1j * y) / 2], [(x + 1j * y) / 2, (1 - z) / 2]]
+class RunnerTests(unittest.TestCase):
+    def test_idle_does_not_advance(self):
+        game = e.create_game()
+        e.tick(game, 1)
+        self.assertEqual(game["distance"], 0)
+        self.assertFalse(e.control(game, "JUMP"))
 
+    def test_jump_matches_ballistic_apex(self):
+        game = e.create_game();e.control(game, "PLAY");e.control(game, "JUMP")
+        for _ in range(75):e.tick(game, 1/120)
+        self.assertAlmostEqual(game["height"], e.JUMP_SPEED**2/(2*e.GRAVITY), places=8)
+        self.assertFalse(e.control(game, "JUMP"))
+        for _ in range(80):e.tick(game, 1/120)
+        self.assertEqual(game["height"], 0)
 
-def direct_gate(rho, action):
-    s = math.sqrt(0.5)
-    u = {"X": [[0, 1], [1, 0]], "Z": [[1, 0], [0, -1]], "H": [[s, s], [s, -s]]}[action]
-    dagger = [[complex(u[j][i]).conjugate() for j in range(2)] for i in range(2)]
-    return matmul(matmul(u, rho), dagger)
+    def test_heat_and_wave_have_different_avoidance(self):
+        game = e.create_game();game["distance"] = 330
+        self.assertTrue(e.overlaps(game, game["obstacles"][0]))
+        game["height"] = 25
+        self.assertFalse(e.overlaps(game, game["obstacles"][0]))
+        game["height"] = 0;game["distance"] = 660
+        self.assertTrue(e.overlaps(game, game["obstacles"][1]))
+        game["duck"] = 1
+        self.assertFalse(e.overlaps(game, game["obstacles"][1]))
 
+    def test_only_one_hit_per_obstacle(self):
+        game = e.create_game();e.control(game, "PLAY");game["distance"] = 330
+        for _ in range(70):e.tick(game, 1/120)
+        self.assertEqual(game["lives"], 2)
 
-def solve(index):
-    queue = deque([engine.create_game(index)])
-    seen = set()
-    while queue:
-        game = queue.popleft()
-        if game["won"]:
-            return game["history"]
-        key = tuple(round(v, 8) for v in game["r"]) + (game["isolated"], game["waited"], len(game["history"]))
-        if key in seen:
-            continue
-        seen.add(key)
-        for action in engine.LEVELS[index]["actions"]:
-            child = json.loads(json.dumps(game))
-            if engine.act(child, action) and not child["failed"]:
-                queue.append(child)
-    return None
+    def test_shield_saves_one_bump(self):
+        game = e.create_game();e.control(game, "PLAY");e.control(game, "SHIELD")
+        game["distance"] = 330;e.tick(game, 1/120)
+        self.assertEqual(game["lives"], 3)
+        self.assertEqual(game["shield"], 0)
+        self.assertFalse(e.control(game, "SHIELD"))
 
+    def test_cool_slows_progress_and_recharges(self):
+        game = e.create_game();e.control(game, "PLAY");game["obstacles"] = []
+        e.control(game, "COOL");e.tick(game, .05)
+        self.assertAlmostEqual(game["distance"], e.SPEED*.05*.55)
+        self.assertFalse(e.control(game, "COOL"))
+        for _ in range(970):e.tick(game, 1/120)
+        self.assertTrue(e.control(game, "COOL"))
 
-class EngineTests(unittest.TestCase):
-    def test_every_lock_has_a_short_winning_route(self):
-        for i, level in enumerate(engine.LEVELS):
-            with self.subTest(level=i):
-                route = solve(i)
-                self.assertIsNotNone(route)
-                self.assertEqual(len(route), level["optimal"])
+    def test_perfect_run_wins_at_multiple_frame_rates(self):
+        for dt in [1/120, 1/60, 1/30]:
+            with self.subTest(dt=dt):
+                game = run_route(dt=dt)
+                self.assertEqual(game["status"], "won")
+                self.assertEqual(game["lives"], 3)
+                self.assertLess(game["elapsed"], 24.1)
 
-    def test_gates_match_independent_complex_matrix_algebra(self):
-        generator = random.Random(713)
-        for _ in range(80):
-            r = [generator.uniform(-1, 1) for _ in range(3)]
-            norm = sum(x*x for x in r) ** 0.5
-            r = [x / norm * generator.random() for x in r]
-            for action in ["H", "X", "Z"]:
-                game = engine.create_game(0 if action == "X" else 3)
-                game["r"] = list(r)
-                self.assertTrue(engine.act(game, action))
-                expected = direct_gate(density(r), action)
-                actual = density(game["r"])
-                for i in range(2):
-                    for j in range(2):
-                        self.assertAlmostEqual(abs(expected[i][j] - actual[i][j]), 0, places=12)
+    def test_cooling_is_also_winnable(self):
+        game = run_route(cooled=True)
+        self.assertEqual(game["status"], "won")
+        self.assertEqual(game["lives"], 3)
+        self.assertGreater(game["elapsed"], 24)
+        self.assertLess(game["elapsed"], 40)
 
-    def test_phase_changes_without_population_change(self):
-        game = engine.create_game(2)
-        before = engine.view(game)
-        engine.act(game, "Z")
-        after = engine.view(game)
-        self.assertEqual((before["p0"], before["p1"]), (after["p0"], after["p1"]))
-        self.assertEqual(after["r"][0], -before["r"][0])
-        self.assertTrue(after["won"])
+    def test_no_controls_loses_and_again_is_fresh(self):
+        game = e.create_game();e.control(game, "PLAY")
+        for _ in range(1500):e.tick(game, 1/120)
+        self.assertEqual(game["status"], "lost")
+        e.control(game, "PLAY")
+        self.assertEqual(game["lives"], 3)
+        self.assertEqual(game["distance"], 0)
+        self.assertFalse(any(x["resolved"] for x in game["obstacles"]))
 
-    def test_dephasing_channel_is_physical_and_preserves_populations(self):
-        for isolated, factor in [(False, 0.20), (True, 0.96)]:
-            game = engine.create_game(5)
-            engine.act(game, "H")
-            if isolated:
-                engine.act(game, "ISOLATE")
-            before = density(game["r"])
-            engine.act(game, "WAIT")
-            after = density(game["r"])
-            self.assertEqual(after[0][0], before[0][0])
-            self.assertEqual(after[1][1], before[1][1])
-            self.assertAlmostEqual(abs(after[0][1] - factor * before[0][1]), 0)
-            self.assertAlmostEqual(after[0][0] + after[1][1], 1)
-            determinant = after[0][0] * after[1][1] - abs(after[0][1]) ** 2
-            self.assertGreaterEqual(determinant.real, -1e-12)
+    def test_new_games_do_not_share_mutable_obstacles(self):
+        a,b = e.create_game(),e.create_game()
+        a["obstacles"][0]["resolved"] = True
+        self.assertFalse(b["obstacles"][0]["resolved"])
 
-    def test_loss_cannot_be_undone_by_ideal_unitaries(self):
-        game = engine.create_game(5)
-        engine.act(game, "H")
-        engine.act(game, "WAIT")
-        purity = engine.view(game)["purity"]
-        for action in ["Z", "H", "Z", "H"]:
-            engine.act(game, action)
-            self.assertAlmostEqual(engine.view(game)["purity"], purity)
-        self.assertLessEqual(engine.fidelity(game), .6 + 1e-12)
+    def test_won_run_stays_won(self):
+        game = run_route();before = json.dumps(game, sort_keys=True)
+        self.assertFalse(e.control(game, "JUMP"));e.tick(game, .05)
+        self.assertEqual(before, json.dumps(game, sort_keys=True))
 
-    def test_protection_must_precede_noise(self):
-        game = engine.create_game(4)
-        engine.act(game, "WAIT")
-        self.assertFalse(engine.act(game, "ISOLATE"))
-        self.assertFalse(game["won"])
-        self.assertTrue(game["failed"])
-        self.assertEqual(len(game["history"]), 1)
-
-    def test_cannot_bypass_coherent_noise_requirement(self):
-        game = engine.create_game(5)
-        self.assertFalse(engine.act(game, "WAIT"))
-        for action in ["H", "Z", "H"]:
-            engine.act(game, action)
-        self.assertAlmostEqual(engine.fidelity(game), 1)
-        self.assertFalse(game["won"])
-
-    def test_post_win_and_invalid_actions_do_not_mutate_the_model(self):
-        game = engine.create_game(0)
-        self.assertFalse(engine.act(game, "WAIT"))
-        engine.act(game, "X")
-        before = json.dumps(game, sort_keys=True)
-        self.assertFalse(engine.act(game, "X"))
-        self.assertEqual(json.dumps(game, sort_keys=True), before)
-
-    def test_pure_zero_has_basis_coherence_zero_but_purity_one(self):
-        state = engine.view(engine.create_game(0))
-        self.assertEqual(state["coherence"], 0)
-        self.assertEqual(state["purity"], 1)
+    def test_large_or_negative_time_cannot_skip_the_track(self):
+        game=e.create_game();e.control(game,"PLAY");e.tick(game,9999)
+        self.assertAlmostEqual(game["distance"],e.SPEED*.05)
+        e.tick(game,-99)
+        self.assertAlmostEqual(game["distance"],e.SPEED*.05)
 
 
 if __name__ == "__main__":

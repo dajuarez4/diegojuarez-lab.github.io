@@ -1,1 +1,1 @@
-{"name":"quantum-lock","private":true,"type":"module","description":"Python-authored molecular-qubit game for static hosting"}
+{"name":"molecule-run","private":true,"type":"module","description":"Five-control SMM-inspired runner, authored in Python for mobile browsers"}

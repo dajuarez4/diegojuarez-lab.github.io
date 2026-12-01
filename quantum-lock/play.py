@@ -1,29 +1,28 @@
-"""Play the same Quantum Lock engine in a terminal: python3 play.py."""
-from engine import LEVELS, ACTION_LABELS, create_game, act, view
+"""Run the five-control game locally: python3 play.py (standard library only)."""
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import argparse
+import functools
+import webbrowser
 
 
 def main():
-    print("QUANTUM LOCK · Molecular Qubit Lab\nSix puzzles. Every lock has a solution.\n")
-    for index, level in enumerate(LEVELS):
-        game = create_game(index)
-        print(f"\nLevel {index + 1}: {level['title']}\n{level['goal']}\nTarget: {level['target_name']}")
-        while not game["won"]:
-            state = view(game)
-            print(f"\n{state['label']} | P(0)={state['p0']:.2f}, P(1)={state['p1']:.2f}, coherence={state['coherence']:.2f}")
-            print(f"Moves left: {state['remaining']} | Available: {', '.join(state['available'])}")
-            command = input("Operation, HINT, RETRY or QUIT: ").strip().upper()
-            if command == "QUIT":
-                return
-            if command == "HINT":
-                print(level["hint"])
-            elif command == "RETRY":
-                game = create_game(index)
-            elif not act(game, command):
-                print("That operation is unavailable. Try a listed operation or RETRY.")
-            else:
-                print(game["message"])
-        print(f"Level cleared: {view(game)['stars']} stars!")
-    print("\nALL LOCKS OPENED. You prepared, controlled and protected a model molecular qubit!")
+    parser = argparse.ArgumentParser(description="Play Molecule Run in a local browser.")
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--no-browser", action="store_true")
+    args = parser.parse_args()
+    handler = functools.partial(SimpleHTTPRequestHandler, directory=str(Path(__file__).resolve().parent))
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
+    url = "http://127.0.0.1:" + str(args.port) + "/"
+    print("Molecule Run: " + url + "\nPress Ctrl+C to stop.", flush=True)
+    if not args.no_browser:
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
 
 
 if __name__ == "__main__":

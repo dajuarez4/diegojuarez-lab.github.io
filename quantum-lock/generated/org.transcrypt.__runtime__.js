@@ -1,4 +1,4 @@
-// Transcrypt'ed from Python, 2026-12-01 09:42:02
+// Transcrypt'ed from Python, 2026-12-01 10:09:30
 import {py_copy as _copy} from './copy.js';
 var __name__ = 'org.transcrypt.__runtime__';
 export var __envir__ = {};

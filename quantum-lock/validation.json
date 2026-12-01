@@ -1,99 +1,101 @@
 {
+  "game": "Molecule Run",
   "date": "2026-12-01",
-  "physics_unittests": 9,
-  "browser_engine_parity": {
-    "traces": 360,
-    "matched_snapshots": 4680,
-    "tolerance": 1e-12,
-    "shared_python_source": true
+  "game_controls": 5,
+  "python_gameplay_tests": 12,
+  "python_browser_parity": {
+    "shared_python_source": true,
+    "winning_routes": 6,
+    "matched_updates": 11599,
+    "matched_snapshots": 692,
+    "tolerance": 1e-09
   },
-  "terminal_game": {
-    "six_levels_won": true,
-    "command": "python3 play.py",
-    "actions": [
-      "X",
-      "H",
-      "Z",
-      "H",
-      "Z",
-      "H",
-      "ISOLATE",
-      "WAIT",
-      "H",
-      "Z",
-      "ISOLATE",
-      "WAIT",
-      "H"
-    ]
-  },
-  "browser_checks": {
-    "Chrome": [
-      {
-        "name": "desktop",
-        "all_six_winnable": true,
-        "touch": false,
-        "horizontal_overflow": false,
-        "browser_errors": [],
-        "initial_ready_ms": 976,
-        "decoded_asset_bytes": 117706,
-        "cellular_profile": null
-      },
-      {
-        "name": "phone",
-        "all_six_winnable": true,
-        "touch": true,
-        "horizontal_overflow": false,
-        "browser_errors": [],
-        "initial_ready_ms": 2404,
-        "decoded_asset_bytes": 117706,
-        "cellular_profile": "150ms latency, 150 KiB/s download, 75 KiB/s upload; cold cache"
-      },
-      {
-        "name": "small-phone",
-        "all_six_winnable": true,
-        "touch": true,
-        "horizontal_overflow": false,
-        "browser_errors": [],
-        "initial_ready_ms": 866,
-        "decoded_asset_bytes": 117706,
-        "cellular_profile": null
-      }
-    ],
-    "WebKit": [
-      {
-        "name": "desktop",
-        "all_six_winnable": true,
-        "touch": false,
-        "horizontal_overflow": false,
-        "browser_errors": [],
-        "initial_ready_ms": 871,
-        "decoded_asset_bytes": 4764,
-        "cellular_profile": null
-      },
-      {
-        "name": "phone",
-        "all_six_winnable": true,
-        "touch": true,
-        "horizontal_overflow": false,
-        "browser_errors": [],
-        "initial_ready_ms": 768,
-        "decoded_asset_bytes": 4764,
-        "cellular_profile": null
-      },
-      {
-        "name": "small-phone",
-        "all_six_winnable": true,
-        "touch": true,
-        "horizontal_overflow": false,
-        "browser_errors": [],
-        "initial_ready_ms": 691,
-        "decoded_asset_bytes": 4764,
-        "cellular_profile": null
-      }
-    ]
-  },
-  "cold_page_bytes": 128087,
-  "runtime_external_requests": 0,
-  "physical_phone_or_carrier_tested": false,
-  "mobile_validation": "Touch emulation and throttled network in headless browsers; not a measurement on a physical handset."
+  "browser_checks": [
+    {
+      "url": "http://127.0.0.1:8876/diegojuarez-lab.github.io/quantum-lock/",
+      "browser": "Chrome",
+      "profiles": [
+        {
+          "name": "desktop",
+          "exactly_five_buttons": true,
+          "all_buttons_in_viewport": true,
+          "touch": false,
+          "won_with_three_hearts": true,
+          "restart_after_win_and_loss": true,
+          "errors": [],
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "cellular_simulated": false
+        },
+        {
+          "name": "phone",
+          "exactly_five_buttons": true,
+          "all_buttons_in_viewport": true,
+          "touch": true,
+          "won_with_three_hearts": true,
+          "restart_after_win_and_loss": true,
+          "errors": [],
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "cellular_simulated": true
+        },
+        {
+          "name": "small-phone",
+          "exactly_five_buttons": true,
+          "all_buttons_in_viewport": true,
+          "touch": true,
+          "won_with_three_hearts": true,
+          "restart_after_win_and_loss": true,
+          "errors": [],
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "cellular_simulated": false
+        },
+        {
+          "name": "landscape",
+          "exactly_five_buttons": true,
+          "all_buttons_in_viewport": true,
+          "touch": true,
+          "won_with_three_hearts": true,
+          "restart_after_win_and_loss": true,
+          "errors": [],
+          "viewport": {
+            "width": 844,
+            "height": 390
+          },
+          "cellular_simulated": false
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8876/diegojuarez-lab.github.io/quantum-lock/",
+      "browser": "WebKit",
+      "profiles": [
+        {
+          "name": "iphone-webkit",
+          "exactly_five_buttons": true,
+          "all_buttons_in_viewport": true,
+          "touch": true,
+          "won_with_three_hearts": true,
+          "restart_after_win_and_loss": true,
+          "errors": [],
+          "viewport": {
+            "width": 390,
+            "height": 664
+          },
+          "cellular_simulated": false
+        }
+      ]
+    }
+  ],
+  "cold_page_bytes": 98223,
+  "external_runtime_requests": 0,
+  "scope": "Runner game metaphor, not a quantum-state, phonon, or magnetic relaxation simulation.",
+  "mobile_test_scope": "Browser touch emulation, viewport bounds and throttled network; not a physical handset or carrier measurement."
 }
