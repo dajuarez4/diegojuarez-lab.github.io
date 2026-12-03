@@ -1,34 +1,29 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff">
-<meta name="description" content="A simple dinosaur-style runner: help a molecular magnet reach the flag with five big touch controls."><title>Molecule Run · Diego Juarez Academy</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=touch2"><script type="module" src="app.js?v=touch2"></script>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="A simple molecular magnet runner. Jump heat and tunneling portals, duck vibration waves, and collect cooling and anisotropy pickups.">
+<title>Molecule Run · Diego Juarez</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=runner2"><script type="module" src="app.js?v=runner2"></script>
 </head><body>
-<svg class="symbols" aria-hidden="true"><defs>
-<symbol id="jump-icon" viewBox="0 0 32 32"><circle cx="19" cy="6" r="3"/><path d="m16 11-5 6-6 1m11-7 5 5 6-2m-11-3-2 10 6 5m-6-5-7 5M3 29h26"/></symbol>
-<symbol id="duck-icon" viewBox="0 0 32 32"><circle cx="24" cy="14" r="3"/><path d="m21 18-9-3-7 5m7-5 5 9-10 2m10-2 8 2M3 29h26"/></symbol>
-<symbol id="shield-icon" viewBox="0 0 32 32"><path d="M16 3 5 7v9c0 6 6 10 11 13 5-3 11-7 11-13V7Z"/><path d="m11 16 4 4 7-8"/></symbol>
-<symbol id="cool-icon" viewBox="0 0 32 32"><path d="M16 3v26M5 9l22 14M5 23 27 9M12 5l4 4 4-4m-8 22 4-4 4 4M5 13l6-1-1-6m12 20-1-6 6-1M5 19l6 1-1 6m12-20-1 6 6 1"/></symbol>
-<symbol id="play-icon" viewBox="0 0 32 32"><path d="m11 5 15 11-15 11Z"/></symbol>
-<symbol id="again-icon" viewBox="0 0 32 32"><path d="M25 12a11 11 0 1 0 1 8M25 5v8h-8"/></symbol>
-</defs></svg>
-<nav class="sitebar"><a href="../academy/">Diego Juarez <span>/ Academy</span></a><span class="tiny-label">A LITTLE PHYSICS. A LITTLE PLAY.</span></nav>
 <main class="runner">
-<header><div><p class="eyebrow">SMM RUNNER</p><h1>Molecule <span>Run</span></h1></div><div id="hearts" class="hearts" role="img" aria-label="3 hearts remaining"><span>♥</span><span>♥</span><span>♥</span></div></header>
-<section class="race" aria-label="Side-scrolling molecular magnet runner">
-<div class="progress-track" role="progressbar" aria-label="Distance to the finish" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress"></i><span aria-hidden="true">⚑</span></div>
-<canvas id="track" role="img" aria-label="A molecular magnet runs automatically. Jump over orange heat and duck under teal vibration waves."></canvas>
-<div id="overlay" class="overlay"><span id="overlay-tag">READY?</span><h2 id="overlay-title">Get your molecule<br>to the flag.</h2><p id="overlay-text">Tap Jump to start your run.</p></div>
-<div id="coach" class="coach" role="status" aria-live="polite">Jump over heat. Duck under waves.</div>
-<div class="controls" role="group" aria-label="Five touch controls">
-<button data-action="JUMP" aria-label="Jump over heat"><svg aria-hidden="true"><use href="#jump-icon"/></svg><span>Jump</span></button>
-<button data-action="DUCK" aria-label="Duck under vibration waves"><svg aria-hidden="true"><use href="#duck-icon"/></svg><span>Duck</span></button>
-<button data-action="SHIELD" aria-label="Shield: protect against one bump"><svg aria-hidden="true"><use href="#shield-icon"/></svg><span>Shield</span></button>
-<button data-action="COOL" aria-label="Cool: slow the game for a moment"><svg aria-hidden="true"><use href="#cool-icon"/></svg><span>Cool</span></button>
-<button data-action="PLAY" class="play" aria-label="Play"><svg aria-hidden="true"><use id="play-symbol" href="#play-icon"/></svg><span id="play-label">Play</span></button>
+<header><h1>Molecule <span>Run</span></h1><div class="score"><span>Score</span><strong id="score">0</strong></div></header>
+<section class="race" aria-label="Molecular magnet runner">
+<div class="hud"><div id="hearts" class="hearts" role="img" aria-label="3 hearts remaining"><span>♥</span><span>♥</span><span>♥</span></div><div class="pickups-status"><span id="cool-status" hidden>Cooling</span><span id="shield-status" hidden>Heat shield</span></div><span id="time" aria-label="45 seconds remaining">45 s</span></div>
+<div class="progress-track" role="progressbar" aria-label="Distance to the finish" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress"></i></div>
+<div class="playfield">
+<canvas id="track" role="img" aria-label="A molecular magnet runs automatically. Jump over orange heat and purple tunneling portals. Duck under green vibration waves. Pickups activate automatically."></canvas>
+<div id="overlay" class="overlay"><h2 id="overlay-title">Keep the memory.</h2><p id="overlay-text">Jump heat and portals. Duck the waves.</p><span id="overlay-action">Tap Jump to play</span></div>
+</div>
+<div id="coach" class="coach" role="status" aria-live="polite">Jump heat and portals. Duck the waves.</div>
+<div class="controls" role="group" aria-label="Two game controls">
+<button data-action="JUMP" aria-label="Jump over heat or a tunneling portal"><span>Jump</span><kbd>Space</kbd></button>
+<button data-action="DUCK" aria-label="Duck under vibration waves"><span>Duck</span><kbd>Down</kbd></button>
 </div>
 </section>
-<p id="small-help" class="small-help">Tap Jump or Play to start. Use your fingers on the buttons.</p>
+<p id="small-help" class="small-help">Two controls. Pickups work automatically.</p>
 </main>
-<footer><p>Inspired by molecular magnets: heat and vibrations can disturb spins.</p><span>This runner is a teaching metaphor, not a molecular simulation.</span></footer>
-<noscript>Enable JavaScript to play this game.</noscript>
+<footer><a href="https://dajuarez4.github.io/diegojuarez-lab.github.io/academy/">Diego Juarez</a><span>A molecular magnet arcade metaphor.</span></footer>
+<noscript>Enable JavaScript to play Molecule Run.</noscript>
 </body></html>

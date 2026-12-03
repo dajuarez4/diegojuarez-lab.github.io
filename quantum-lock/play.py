@@ -1,4 +1,4 @@
-"""Run the five-control game locally: python3 play.py (standard library only)."""
+"""Run Molecule Run locally: python3 play.py (standard library only)."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import argparse
